@@ -205,7 +205,7 @@
                 <!-- brand with 3D effect & icon -->
                 <a class="navbar-brand navbar-brand-custom fw-bold" href="dashboard.php">
                     <i class="bi bi-cart-fill"></i> 
-                    <span>POS System</span>
+                    <span>Achilles POS</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavEnhanced" aria-controls="navbarNavEnhanced" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -245,11 +245,7 @@
                                 <i class="bi bi-box-arrow-right"></i> Logout
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link nav-3d-btn" href="../403.php" data-page="403">
-                                <i class="bi bi-shield-lock"></i> Test 403
-                            </a>
-                        </li>
+                        
                     </ul>
                 </div>
             </div>

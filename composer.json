@@ -1,6 +1,8 @@
 {
     "require": {
         "pusher/pusher-php-server": "^7.2",
-        "vlucas/phpdotenv": "^5.5"
+        "vlucas/phpdotenv": "^5.5",
+        "phpoffice/phpspreadsheet": "^5.7",
+        "dompdf/dompdf": "^3.1"
     }
 }

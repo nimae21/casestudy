@@ -37,133 +37,426 @@ $csrf_token = generate_csrf_token();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>POS System - Login</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fc;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 1.5rem;
+            position: relative;
         }
+
+        /* subtle background pattern */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#d1d9e8 0.7px, transparent 0.7px);
+            background-size: 28px 28px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* main card container - pure white */
         .login-card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            animation: slideIn 0.5s ease-out;
+            background: #FFFFFF;
+            max-width: 460px;
+            width: 100%;
+            padding: 2.5rem 2rem 2.8rem;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(0, 0, 0, 0.04);
         }
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+
+        .login-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 28px 48px -16px rgba(0, 0, 0, 0.18);
         }
-        .login-header {
+
+        /* header section */
+        .brand-header {
             text-align: center;
-            padding: 30px 20px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 15px 15px 0 0;
+            margin-bottom: 2rem;
         }
-        .login-header i {
-            font-size: 40px;
-            margin-bottom: 15px;
+
+        .logo-icon {
+            background: #f1f3f7;
+            width: 70px;
+            height: 70px;
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 32px;
+            color: #000000;
+            transition: all 0.2s;
         }
-        .login-header h2 {
+
+        h1 {
+            font-size: 1.9rem;
             font-weight: 700;
-            margin-bottom: 5px;
+            color: #000000;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.3rem;
         }
-        .form-control:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+
+        .welcome-text {
+            color: #5b6e8c;
+            font-size: 0.95rem;
+            font-weight: 400;
+            margin-top: 0.25rem;
         }
-        .btn-login {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        /* error message styling */
+        .error-alert {
+            background: #FFF0F0;
+            border-left: 4px solid #E11D48;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            margin-bottom: 1.6rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #B91C1C;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .error-alert i {
+            font-size: 1.1rem;
+        }
+
+        .error-list {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .error-list li {
+            margin-bottom: 0.2rem;
+        }
+
+        /* form group styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #1e293b;
+            margin-bottom: 0.6rem;
+        }
+
+        label i {
+            margin-right: 6px;
+            font-size: 0.8rem;
+        }
+
+        /* input wrapper for password field (show/hide) */
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            font-size: 1rem;
+            border: 1.5px solid #e9edf2;
+            border-radius: 1rem;
+            background: #FFFFFF;
+            transition: all 0.2s;
+            font-family: 'Inter', monospace;
+            color: #000000;
+            outline: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #000000;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+        }
+
+        /* toggle password button */
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            background: transparent;
             border: none;
-            padding: 12px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            color: #7e8b9f;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
         }
-        .btn-login:hover {
-            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+
+        .toggle-password:hover {
+            color: #000000;
+        }
+
+        /* regular text input style */
+        input[type="text"]:not(.no-style) {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            font-size: 1rem;
+            border: 1.5px solid #e9edf2;
+            border-radius: 1rem;
+            background: #FFFFFF;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            color: #000000;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #000000;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+        }
+
+        /* red button primary style */
+        .btn-red {
+            background: #E11D48;
+            border: none;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 2rem;
             color: white;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.2);
+        }
+
+        .btn-red:hover {
+            background: #BE123C;
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3);
         }
-        .register-link {
+
+        .btn-red:active {
+            transform: translateY(1px);
+        }
+
+        /* helper links */
+        .helper-links {
+            margin-top: 1.8rem;
             text-align: center;
-            padding-top: 15px;
-            border-top: 1px solid #eee;
+            font-size: 0.85rem;
         }
-        .register-link a {
-            color: #667eea;
-            font-weight: 600;
+
+        .helper-links a {
+            color: #1e293b;
             text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #dce3ec;
+            transition: color 0.2s, border-color 0.2s;
         }
-        .register-link a:hover {
-            text-decoration: underline;
+
+        .helper-links a:hover {
+            color: #E11D48;
+            border-bottom-color: #E11D48;
+        }
+
+        /* register section */
+        .register-section {
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #eff3f8;
+            text-align: center;
+        }
+
+        .register-section p {
+            color: #5b6e8c;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            font-weight: 600;
+            color: #000000;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .register-link i {
+            font-size: 0.9rem;
+        }
+
+        .register-link:hover {
+            color: #E11D48;
+        }
+
+        /* responsive */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+
+        ::placeholder {
+            color: #b9c2d0;
+            font-weight: 400;
+        }
+
+        /* small extra: lock hint */
+        .secure-note {
+            font-size: 0.7rem;
+            color: #8a99b0;
+            margin-top: 8px;
+            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 4px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-5">
-                <div class="card login-card">
-                    <div class="login-header">
-                        <i class="bi bi-shop"></i>
-                        <h2>POS System</h2>
-                        <p class="mb-0">Point of Sale</p>
-                    </div>
-                    <div class="card-body p-4">
-                        <?php if ($errors): ?>
-                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                                <i class="bi bi-exclamation-circle"></i>
-                                <?php foreach ($errors as $error): ?>
-                                    <div><?php echo sanitize_output($error); ?></div>
-                                <?php endforeach; ?>
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                            </div>
-                        <?php endif; ?>
+    <div class="login-card">
+        <div class="brand-header">
+            <div class="logo-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <h1> ACHILLES POS</h1>
+            <div class="welcome-text">Point of Sale · Secure Access</div>
+        </div>
 
-                        <form method="post">
-                            <input type="hidden" name="csrf_token" value="<?php echo sanitize_output($csrf_token); ?>">
-                            
-                            <div class="mb-3">
-                                <label for="username" class="form-label">
-                                    <i class="bi bi-person-circle"></i> Username
-                                </label>
-                                <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="password" class="form-label">
-                                    <i class="bi bi-lock"></i> Password
-                                </label>
-                                <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
-                            </div>
-
-                            <button type="submit" class="btn btn-login w-100 mb-3">
-                                <i class="bi bi-box-arrow-in-right"></i> Login
-                            </button>
-                        </form>
-
-                        <div class="register-link">
-                            <p class="mb-0">Don't have an account?</p>
-                            <a href="pages/register.php"><i class="bi bi-pencil-square"></i> Create one here</a>
-                        </div>
-                    </div>
+        <!-- dynamic PHP error block (using backend $errors array) -->
+        <?php if (!empty($errors)): ?>
+            <div class="error-alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <?php if (count($errors) === 1): ?>
+                        <?php echo htmlspecialchars($errors[0]); ?>
+                    <?php else: ?>
+                        <ul class="error-list">
+                            <?php foreach ($errors as $err): ?>
+                                <li><?php echo htmlspecialchars($err); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
                 </div>
             </div>
-        </div>
+        <?php endif; ?>
+
+        <!-- login form - backend untouched, all original fields preserved -->
+        <form method="post">
+            <!-- CSRF token (original hidden field) -->
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token); ?>">
+            
+            <div class="form-group">
+                <label for="username">
+                    <i class="fas fa-user-circle"></i> Username
+                </label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-key"></i> Password
+                </label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                    <button type="button" class="toggle-password" id="togglePasswordBtn" aria-label="Show password">
+                        <i class="far fa-eye-slash"></i>
+                    </button>
+                </div>
+                <div class="secure-note">
+                    <i class="fas fa-shield-alt"></i> <span>Encrypted connection</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-red">
+                <i class="fas fa-arrow-right-to-bracket"></i> Login
+            </button>
+
+            <div class="helper-links">
+                <a href="#"><i class="far fa-question-circle"></i> Forgot password?</a>
+                &nbsp;•&nbsp;
+                <a href="#"><i class="fas fa-headset"></i> Support</a>
+            </div>
+
+            <div class="register-section">
+                <p>Don't have an account?</p>
+                <a href="pages/register.php" class="register-link">
+                    <i class="fas fa-pen-alt"></i> Create one here
+                </a>
+            </div>
+        </form>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Password visibility toggle (pure JS, backend untouched) -->
+    <script>
+        (function() {
+            const toggleBtn = document.getElementById('togglePasswordBtn');
+            const passwordField = document.getElementById('password');
+
+            if (toggleBtn && passwordField) {
+                toggleBtn.addEventListener('click', function() {
+                    // toggle password field type
+                    const currentType = passwordField.getAttribute('type');
+                    const newType = currentType === 'password' ? 'text' : 'password';
+                    passwordField.setAttribute('type', newType);
+                    // toggle eye icon
+                    const icon = toggleBtn.querySelector('i');
+                    if (icon) {
+                        if (newType === 'text') {
+                            icon.classList.remove('fa-eye-slash');
+                            icon.classList.add('fa-eye');
+                        } else {
+                            icon.classList.remove('fa-eye');
+                            icon.classList.add('fa-eye-slash');
+                        }
+                    }
+                });
+            }
+
+            // auto-focus username field for better UX
+            const usernameInput = document.getElementById('username');
+            if (usernameInput) {
+                usernameInput.focus();
+            }
+        })();
+    </script>
 </body>
 </html>
