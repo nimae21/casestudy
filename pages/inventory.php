@@ -2,7 +2,7 @@
 require_once '../config.php';
 require_login();
 if ($_SESSION['role'] !== 'admin') {
-    header('Location: dashboard.php');
+    header('Location: ../403.php');
     exit;
 }
 

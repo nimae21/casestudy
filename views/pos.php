@@ -27,4 +27,28 @@
     <h3>Total: $<?= number_format($total, 2) ?></h3>
 </div>
 
+<div class="mb-3">
+    <label for="barcode" class="form-label">Scan Barcode</label>
+    <input type="text" class="form-control" id="barcode" placeholder="Scan or enter barcode">
+</div>
+<script>
+    document.getElementById('barcode').addEventListener('change', function() {
+        const barcode = this.value;
+        fetch('/ajax/search_barcode.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ barcode })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                console.log('Product:', data.product);
+                // Add product to cart logic here
+            } else {
+                alert(data.message);
+            }
+        });
+    });
+</script>
+
 <?php include __DIR__ . '/layouts/footer.php'; ?>

@@ -245,6 +245,11 @@
                                 <i class="bi bi-box-arrow-right"></i> Logout
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-3d-btn" href="../403.php" data-page="403">
+                                <i class="bi bi-shield-lock"></i> Test 403
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>

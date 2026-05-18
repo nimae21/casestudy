@@ -2,6 +2,11 @@
 require_once '../config.php';
 require_login();
 
+if ($_SESSION['role'] !== 'admin') {
+    header('Location: ../403.php');
+    exit;
+}
+
 $report = '';
 if (isset($_GET['report'])) {
     $type = $_GET['report'];

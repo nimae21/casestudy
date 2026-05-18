@@ -37,3 +37,20 @@
         </div>
     </nav>
 </header>
+
+<?php
+session_start();
+if (!isset($_SESSION['user'])) {
+    header('Location: /auth/login.php');
+    exit;
+}
+
+$user = $_SESSION['user'];
+?>
+<nav>
+    <p>Welcome, <?= $user['username'] ?> (<?= ucfirst($user['role']) ?>)</p>
+    <a href="/logout">Logout</a>
+</nav>
+</header>
+</body>
+</html>

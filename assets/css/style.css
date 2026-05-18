@@ -416,3 +416,29 @@ footer {
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     }
 }
+
+/* Thermal Printer Friendly Receipt Styles */
+body {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.receipt {
+    width: 80mm;
+    margin: auto;
+}
+
+.receipt h2 {
+    text-align: center;
+}
+
+.receipt table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.receipt table th, .receipt table td {
+    border: 1px solid #000;
+    padding: 5px;
+    text-align: left;
+}

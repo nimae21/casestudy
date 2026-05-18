@@ -12,4 +12,3 @@ class ProductController {
         view('products', $data);
     }
 }
-s
